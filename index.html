@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)https://garden.koshish.dev/ -->
+<html lang="en" class="embed"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Letters</title>
+<script>/* a letter link shows the lawn alone from the first moment, before anything has loaded */
+if (/[?&](m|say)=/.test(location.search)) document.documentElement.classList.add('gift');</script>
+<meta name="description" content="Someone left you something in the grass.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A letter in the grass">
+<meta property="og:description" content="Someone left you something in the grass. Open it to see.">
+<meta property="og:image" content="https://garden.koshish.dev/studies/garden-letters/share.jpg">
+<meta property="og:url" content="https://garden.koshish.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="./Garden Letters_files/css2">
+<style>
+  :root { --paper: #ffffff; --ink: #161616; --soft: #9b9a97; --line: #e4e3df; }
+html.zen { --paper: #faf8f3; --ink: #1f241d; --soft: #85887e; --line: #e3dfd5; }
+html.night { --paper: #12161f; --ink: #e8ecf2; --soft: #8a94a6; --line: #283040; }
+@media (max-width: 640px) {
+  .top-bar { position: static; flex-direction: column; gap: 8px; padding: 12px 12px 0; }
+  .embed main { min-height: auto; padding: 12px 0 6px; }
+}
+.top-bar { position: fixed; top: 18px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+.top-bar > * { pointer-events: auto; }
+.top-controls { display: flex; align-items: center; gap: 12px; }
+.pill-btn { font: inherit; font-size: 14px; color: var(--soft); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px 13px; cursor: pointer; transition: all 0.25s ease; }
+.pill-btn:hover { color: var(--ink); border-color: var(--ink); }
+.pill-btn[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.time-badge { font-size: 13px; color: var(--soft); font-style: italic; font-variant-numeric: tabular-nums; }
+.time-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 280px; }
+.time-note { font-size: 12px; color: var(--soft); opacity: 0.85; line-height: 1.3; }
+footer { text-align: center; padding: 0 16px 10px; font-size: 12px; color: var(--soft); opacity: 0.85; }
+footer a { color: var(--soft); text-decoration: underline; text-underline-offset: 2px; }
+footer a:hover { color: var(--ink); }
+  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+  body {
+    font: 18px/1.4 "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: 0; -webkit-font-smoothing: antialiased;
+  }
+  nav { position: absolute; top: 44px; left: 48px; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  nav span { color: var(--soft); }
+  main { display: flex; flex-direction: column; align-items: center; padding: 4px 0 8px; }
+.embed main { min-height: calc(100vh - 54px); box-sizing: border-box; justify-content: center; padding: 36px 0 8px; }
+  canvas { display: block; touch-action: none; cursor: crosshair; }
+
+  #say {
+    font: inherit; font-size: 22px; text-align: center; color: var(--ink); background: none;
+    width: min(440px, 82vw); margin-top: 8px; padding: 4px 6px 6px;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: none;
+  }
+  #say:focus { border-bottom-color: var(--ink); }
+  #say::placeholder { color: var(--soft); }
+  #edit, #gift { display: flex; flex-direction: column; align-items: center; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 22px; margin-top: 12px; }
+  .row .row { margin: 0; }
+  .row button {
+    font: inherit; letter-spacing: inherit; color: var(--soft);
+    background: none; border: 0; padding: 4px 0; cursor: pointer;
+  }
+  .row button:hover { color: var(--ink); }
+  .row button[aria-pressed="true"], .row button.main { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+  .row i { width: 1px; height: 16px; background: var(--line); }
+  .note { margin: 10px 0 0; color: var(--soft); font-size: 15px; text-align: center; padding: 0 16px; }
+  #gift .row { transition: opacity .8s ease; }
+  #gift:not(.done) .row { opacity: 0; pointer-events: none; }
+  /* a gift is the lawn and nothing else, in the middle of the window */
+  .gift nav, .gift header { display: none; }
+  .gift main { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; justify-content: center; padding: 12px 0; }
+  .gift canvas { cursor: default; }
+  [hidden] { display: none !important; }
+  .gift #edit, .gift #here { display: none !important; }
+  /* how many people have this page open right now; a number and nothing else */
+  #here { position: fixed; right: 16px; bottom: 12px; margin: 0; font-size: 13px; color: var(--soft); opacity: .7; pointer-events: none; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .top-bar { position: static; flex-direction: column; gap: 8px; padding: 12px 12px 0; } .time-wrap { align-items: center; text-align: center; } .embed main { min-height: auto; padding: 12px 0 6px; } }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="time-wrap">
+  <span class="time-badge" id="istBadge"></span>
+  <span class="time-note" id="istNote"></span>
+</div>
+  <div class="top-controls">
+    <span class="theme-wrap">
+      <button id="zenToggle" class="pill-btn" type="button" aria-pressed="false">Sakura &amp; Moss Zen</button>
+    </span>
+    <button id="soundToggle" class="pill-btn" type="button" aria-pressed="false">Wind &amp; Chimes: Off</button>
+  </div>
+</div>
+<main>
+  <canvas id="c" aria-label="A patch of grass you can write on" width="745" height="581" style="width: 505.299px; height: 394px;"></canvas>
+  <div id="edit">
+    <input id="say" type="text" maxlength="48" placeholder="Write a word for a friend" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="What to write on the grass">
+    <div class="row">
+      <span id="styles" role="group" aria-label="How to write it" class="row"></span>
+<i aria-hidden="true" id="bar" hidden=""></i>
+<span id="colours" role="group" aria-label="Flower colour" class="row" hidden=""></span>
+    </div>
+    <div class="row">
+      <button id="undo" type="button">Undo drawing</button>
+      <button id="save" type="button">Save picture</button>
+      <button id="link" type="button" class="main">Send to a friend</button>
+    </div>
+    <p class="note">Type or draw, then send the link.</p>
+  </div>
+  <p id="here">4</p>
+  <div id="gift" hidden="">
+    <div class="row">
+      <button id="again" type="button">Watch again</button>
+      <button id="reply" type="button" class="main">Write one back</button>
+    </div>
+  </div>
+</main>
+<footer>
+  Inspired by <a href="https://koshish.dev" target="_blank" rel="noopener">Garden Letters</a> by Koshish Shrestha
+</footer>
+<script src="art.js"></script>
+<script>
+// A word left in the grass for a friend.
+// The grass is the one from Leaf Shadow: every blade is a springy rod in a simulated wind, and it
+// takes its colour from the leaf shadow passing over its root (the pattern is in leaf-shadow/art.js).
+// There are two ways to write on it.
+// Flowers: the word is set in a script face on a hidden canvas and flowers are planted inside its
+// strokes, each keeping its distance from the others. A flower is thirty petal strokes, lit by the
+// same shadows as the grass.
+// Cut grass: the word is painted on a second hidden canvas, and every blade looks up whether its
+// root is inside the paint. If it is, the blade is mown short and turns the pale colour of a fresh
+// cut, so the word shows the way a path shows in a lawn.
+// Dragging on the grass plants or mows by hand.
+// The link carries the word (scrambled, so it is not read in the address first). Whoever opens it
+// gets the lawn alone, and the word comes up for them in the order it was written.
+// ?still stops the wind, ?t=12.5 freezes a moment, ?say=Hello&s=cut is a plain link.
+
+const MARGIN = 0.09;     // paper kept around the drawing for blades that poke out
+const BLADES = 170000;
+const SEGS = 6;          // pieces per blade, enough for a smooth curve
+const MAX_FLOWERS = 4500;
+const MAX_POINTS = 1400; // how much hand drawing a link will carry
+const FONT = '"Pacifico", "Snell Roundhand", "Brush Script MT", cursive';
+
+// the lawn: a deeper green than the Leaf Shadow sheet, so white flowers stand out. d, m, l = shade, half shade, sun
+const LAWN = { len: 0.060, wid: 0.0017, ang: 0.10, spread: 0.55, curve: 0.22, bend: 0.020, alpha: 0.85, soft: 0.6, tooth: 0.15,
+  d: [0.05, 0.22, 0.09], m: [0.24, 0.52, 0.17], l: [0.66, 0.80, 0.36] };
+
+// flower colours. "Mixed" picks one of the others for every flower.
+const COLOURS = [
+  { name: 'White',  rgb: [1.00, 1.00, 0.98] },
+  { name: 'Pink',   rgb: [1.00, 0.66, 0.80] },
+  { name: 'Yellow', rgb: [1.00, 0.86, 0.36] },
+  { name: 'Lilac',  rgb: [0.80, 0.72, 1.00] },
+  { name: 'Mixed',  rgb: null },
+];
+const ZEN_LAWN = {
+  len: 0.044, wid: 0.0021, ang: 0.05, spread: 0.65, curve: 0.16, bend: 0.012, alpha: 0.90, soft: 0.7, tooth: 0.12,
+  d: new Float32Array([0.36, 0.12, 0.22]),
+  m: new Float32Array([0.78, 0.42, 0.56]),
+  l: new Float32Array([0.99, 0.78, 0.86])
+};
+
+const ZEN_COLOURS = [
+    { name: 'Matcha Green', rgb: new Float32Array([0.42, 0.68, 0.34]) },
+  { name: 'Pure White',   rgb: new Float32Array([1.00, 0.99, 0.98]) },
+  { name: 'Peach',        rgb: new Float32Array([1.00, 0.80, 0.68]) },
+  { name: 'Plum',         rgb: new Float32Array([0.76, 0.38, 0.56]) },
+  { name: 'Mixed',        rgb: null },
+];
+
+let isZen = false;
+function activeColours() { return isZen ? ZEN_COLOURS : COLOURS; }
+
+let timeTint = new Float32Array([1.0, 1.0, 1.0]), isNight = false;
+function syncLawnLighting() {
+  if (!window.glReady) return;
+  const lawn = isZen ? ZEN_LAWN : LAWN;
+  gl.useProgram(prog);
+  for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), Array.from(lawn[k]).map((v, i) => v * timeTint[i]));
+}
+function updateISTLighting() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
+  const ist24 = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour12: false, hour: 'numeric', minute: 'numeric' }).split(':');
+  const hr = (parseInt(ist24[0], 10) % 24) + parseInt(ist24[1], 10) / 60;
+
+  let label = 'Daylight', tint = [1.00, 1.00, 1.00], night = false;
+let note = 'Sunlit & breezy — write or plant a note while the day is bright.';
+
+if (hr >= 5.5 && hr < 8.5) {
+  label = 'Dawn'; tint = [1.04, 0.96, 0.94];
+  note = 'Morning dew on fresh blades — leave an early note in the grass.';
+} else if (hr >= 16.0 && hr < 19.0) {
+  label = 'Golden Hour'; tint = [1.08, 0.97, 0.84];
+  note = 'Warm evening light — catch the sunset breeze before night falls.';
+} else if (hr >= 19.0 || hr < 5.5) {
+  label = 'Night'; tint = [0.36, 0.48, 0.76]; night = true;
+  note = 'Welcome to the night garden — visit tomorrow morning once again for fresh sunlit fun.';
+}
+
+  const changed = (night !== isNight) || (tint[0] !== timeTint[0]);
+  isNight = night;
+  timeTint = new Float32Array(tint);
+  document.documentElement.classList.toggle('night', isNight);
+  const badge = document.getElementById('istBadge');
+  if (badge) badge.textContent = `${timeStr} IST · ${label}`;
+const noteEl = document.getElementById('istNote');
+if (noteEl) noteEl.textContent = note;
+  if (changed) syncLawnLighting();
+}
+setInterval(updateISTLighting, 1000);
+updateISTLighting();
+
+const SoundFX = (() => {
+  let ctx = null, on = false, timer = null;
+  const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+  function boot() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+  }
+  function chime(vol = 1) {
+    if (!on || !ctx) return;
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = scale[Math.floor(Math.random() * scale.length)];
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.032 * vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + 2.7);
+  }
+  function bird() {
+    if (!on || !ctx) return;
+    const notes = 2 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < notes; i++) {
+      const t = ctx.currentTime + i * 0.14;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      const base = 2400 + Math.random() * 900;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(base, t);
+      o.frequency.exponentialRampToValueAtTime(base * 1.28, t + 0.05);
+      o.frequency.exponentialRampToValueAtTime(base * 0.92, t + 0.11);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.014, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.13);
+    }
+  }
+  return {
+    toggle() {
+      boot();
+      if (ctx.state === 'suspended') ctx.resume();
+      on = !on;
+      if (on) {
+        chime(0.8);
+        setTimeout(bird, 450);
+        timer = setInterval(() => {
+          if (Math.random() < 0.55) chime(0.65);
+          if (Math.random() < 0.35) setTimeout(bird, 600);
+        }, 3200);
+      } else {
+        clearInterval(timer);
+      }
+      return on;
+    },
+    gust() {
+      if (!on || !ctx) return;
+      if (Math.random() < 0.22) chime(0.75);
+      if (Math.random() < 0.06) bird();
+    },
+    calm() {}
+  };
+})();
+
+// The wind. Shared by the physics step and the drawing, so shadows, grass and flowers feel the same gusts.
+const WIND = `
+uniform float t;
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+}
+vec2 noise2(vec2 p){ return vec2(noise(p), noise(p+vec2(31.7, 11.3))) - 0.5; }
+
+const vec2 WDIR = vec2(0.970, 0.243);   // the way the wind blows
+// Gusts: wide fronts that are carried downwind at the speed of the wind, with calm gaps between them.
+float gust01(vec2 p){
+  float al = dot(p, WDIR), ac = dot(p, vec2(-WDIR.y, WDIR.x));
+  float g1 = noise(vec2(al*1.5 - t*0.32, ac*0.75 + t*0.02));
+  float g2 = noise(vec2(al*3.8 - t*0.95, ac*2.0 - t*0.06) + 17.0);
+  return smoothstep(0.25, 0.85, g1*0.72 + g2*0.28);
+}
+// Wind velocity at p: the gust, a slow rise and fall, a little veering, and small eddies riding along.
+vec2 windAt(vec2 p){
+  float lull = 0.80 + 0.20*sin(t*0.15 + 1.3*sin(t*0.05));
+  float sp = (0.15 + 0.50*gust01(p))*lull;
+  float veer = (noise(p*1.1 + vec2(-t*0.16, t*0.04) + 40.0) - 0.5)*0.7;
+  vec2 d = vec2(WDIR.x*cos(veer) - WDIR.y*sin(veer), WDIR.x*sin(veer) + WDIR.y*cos(veer));
+  vec2 eddy = noise2(p*13.0 - WDIR*t*2.6 + vec2(0.0, t*0.3))
+            + 0.6*noise2(p*29.0 - WDIR*t*5.5 - vec2(t*0.5, 0.0));
+  return (d + eddy*0.5)*sp;
+}`;
+
+// How much light lands on a spot: two layers of leaves sliding past each other over the shadow pattern.
+const LIGHT = `
+uniform sampler2D low;
+uniform float amp, aspect;
+float gustAt(vec2 p, float seed){ return 0.7 + 0.3*gust01(p + seed*vec2(0.9, 0.5)); }
+float swayAt(vec2 p, float seed){
+  float ph = noise(p*0.9 + seed*3.0)*4.0;
+  return sin(t*0.8 + ph) + 0.5*sin(t*1.7 + ph*1.7 + seed) + 0.25*sin(t*2.6 + ph*2.3);
+}
+vec2 drift(vec2 p, float seed){
+  vec2 sway = vec2(1.0, 0.35) * swayAt(p, seed) * mix(1.25, 0.7, p.x/aspect);
+  vec2 flut = noise2(p*4.0 + vec2(t*0.45, -t*0.35) + seed*7.0)
+            + 0.5*noise2(p*9.0 - vec2(t*0.7, t*0.55) + seed*13.0);
+  return (sway*0.016 + flut*0.024) * gustAt(p, seed) * (0.6 + 0.4*amp) * min(amp*10.0, 1.0);
+}
+float lightAt(vec2 root){
+  vec2 uv = vec2(root.x/aspect, root.y);
+  vec2 d1 = drift(root, 0.0), d2 = drift(root, 1.0);
+  d1.x /= aspect; d2.x /= aspect;
+  vec3 a = textureLod(low, uv + d1, 0.0).rgb, b = textureLod(low, uv + d2, 0.0).rgb;
+  float open = smoothstep(0.25, 0.75, noise(root*3.0 + vec2(t*0.25, t*0.18)));
+  vec3 shade = mix(min(a, b), max(a, b), mix(0.3, 0.7, open)) * (1.0 + 0.04*amp*sin(t*0.37));
+  return smoothstep(0.07, 0.74, dot(shade, vec3(0.3, 0.6, 0.1)));
+}`;
+
+// Where the grass has been cut. The cut canvas keeps two numbers for every spot: green is how much
+// of it is cut, red is when in the writing its turn comes (red 0 = it is simply cut, no waiting).
+const CUT = `
+uniform sampler2D cutTex;
+uniform float u_cutT, u_took;
+// read a little out of focus, so a cut has no hard outline: the grass gets shorter over a short distance, not at a line
+float cutAt(vec2 uv, float blur){
+  vec4 m = textureLod(cutTex, uv, blur);
+  float ord = m.r/max(m.g, 0.004);
+  float turn = ord < 0.012 ? 1.0 : smoothstep(0.0, 0.9, u_cutT - (ord - 0.02)/0.98*u_took);
+  return m.g*turn;
+}
+// The long grass left standing on the sunny side of a cut leans a soft shadow into it.
+float rimAt(vec2 uv, float cut){ return cut*(1.0 - smoothstep(0.1, 0.8, cutAt(uv - vec2(0.006, 0.011), 3.0))); }`;
+
+// The ground under a cut: pale stubble, so short grass does not show the paper through it.
+const GVERT = `#version 300 es
+precision highp float;
+in vec2 a_q;
+uniform float margin, g_aspect;
+out vec2 v_p;
+void main(){
+  v_p = (a_q*0.5 + 0.5)*vec2(g_aspect, 1.0);
+  vec2 c = (v_p + margin)/vec2(g_aspect + 2.0*margin, 1.0 + 2.0*margin);
+  gl_Position = vec4(c.x*2.0 - 1.0, 1.0 - c.y*2.0, 0.0, 1.0);
+}`;
+const GFRAG = `#version 300 es
+precision highp float;
+in vec2 v_p;
+out vec4 o;
+${WIND}
+${LIGHT}
+${CUT}
+void main(){
+  vec2 uv = vec2(v_p.x/aspect, v_p.y);
+  float cut = smoothstep(0.25, 0.80, cutAt(uv, 2.2));
+  // short turf: the pale yellow green of a fresh cut, plain to see beside the long grass even in the shade
+  vec3 col = mix(vec3(0.46, 0.60, 0.26), vec3(0.93, 0.95, 0.60), lightAt(v_p));
+  col *= (0.92 + 0.16*noise(v_p*vec2(380.0, 520.0)))*(1.0 - 0.45*rimAt(uv, cut));
+  o = vec4(col, cut);
+}`;
+
+// One physics step for every blade. A blade is a springy rod fixed at the root.
+// x = how far its tip is pushed over (as a share of its length), v = how fast the tip moves.
+const SIM = `#version 300 es
+precision highp float;
+in vec2 a_root; in vec4 a_r; in vec4 a_state;
+uniform float dt, amp;
+out vec4 o_state;
+${WIND}
+void main(){
+  vec2 x = a_state.xy, v = a_state.zw;
+  float om = 6.2832 * mix(4.4, 2.1, a_r.z) * (0.85 + 0.3*a_r.w);   // long blades are floppy and slow, short ones stiff and quick
+  vec2 rel = windAt(a_root)*amp - v*0.03;
+  vec2 acc = 160.0*rel*length(rel)                  // wind drag
+           - om*om*x*(1.0 + 1.5*dot(x, x))          // the blade springing back, harder the further it is bent
+           - 0.22*om*v;                             // the blade's own damping
+  v += acc*dt; x += v*dt;
+  o_state = vec4(x, v);
+}`;
+const SIM_FRAG = `#version 300 es
+precision highp float; out vec4 o; void main(){ o = vec4(0.0); }`;
+
+const VERT = `#version 300 es
+precision highp float;
+in vec2 a_sv;      // s: 0 at one end of the blade, 1 at the other. v: -1 / +1 across it
+in vec2 a_root;    // where the blade is planted
+in vec4 a_r;       // four random numbers that make this blade its own
+in vec4 a_state;   // from the physics: how far the wind has pushed this blade over
+uniform float margin, px;
+uniform float u_len, u_wid, u_ang, u_spread, u_curve, u_bend;
+uniform vec3 u_d, u_m, u_l;
+out vec3 v_col; out vec3 v_svr;
+${WIND}
+${LIGHT}
+${CUT}
+void main(){
+  vec2 root = a_root;
+  vec2 cuv = vec2(root.x/aspect, root.y);
+  // no mower leaves a clean line: at the edge of a cut some blades are caught and some are missed
+  float cut = smoothstep(0.22, 0.78, cutAt(cuv, 2.2) + (a_r.y - 0.5)*0.42);
+  // colour: every blade is a slightly different green, and a blade pressed flat shows a bit more sky
+  vec2 lean = a_state.xy;
+  float L = clamp(lightAt(root) + (a_r.x - 0.5)*0.16 + 0.07*min(length(lean), 1.0), 0.0, 1.0);
+  v_col = (L < 0.5 ? mix(u_d, u_m, L*2.0) : mix(u_m, u_l, L*2.0 - 1.0)) * (0.92 + 0.16*a_r.z);
+  // a mown blade shows the pale lower part of the plant, and it takes less shadow
+  v_col = mix(v_col, mix(vec3(0.46, 0.62, 0.26), vec3(0.95, 0.97, 0.62), L)*(0.90 + 0.20*a_r.z)*(1.0 - 0.45*rimAt(cuv, cut)), cut*0.95);
+
+  // shape: a curved ribbon, pointed at both ends, centred on its root
+  float ang = u_ang + (a_r.y - 0.5)*2.0*u_spread + (noise(root*2.3 + 5.0) - 0.5)*0.9;
+  vec2 dir = vec2(sin(ang), -cos(ang)), nrm = vec2(dir.y, -dir.x);
+  float s = a_sv.x, sc = s - 0.5;
+  float len = u_len*(0.55 + 0.9*a_r.z)*mix(1.0, 0.17 + 0.11*a_r.x, cut);   // cut to about a third, never dead level
+  vec2 pos = root + dir*sc*len + nrm*(a_r.w - 0.5)*2.0*u_curve*len*(sc*sc*4.0);
+  // the wind bends the blade the way a rod fixed at one end bends: hardly at the root, most at the tip
+  vec2 bent = lean * u_bend*2.4*(0.55 + 0.9*a_r.z) * s*s*(3.0 - s)*0.5;
+  pos += bent - dir*0.6*dot(bent, bent)/len;
+  float w = max(u_wid*(0.6 + 0.8*a_r.x), 1.3/px) * (1.0 - pow(abs(sc*2.0), 2.5));
+  pos += nrm*a_sv.y*w*0.5;
+
+  v_svr = vec3(s, a_sv.y, a_r.w);
+  vec2 c = (pos + margin)/vec2(aspect + 2.0*margin, 1.0 + 2.0*margin);
+  gl_Position = vec4(c.x*2.0 - 1.0, 1.0 - c.y*2.0, 0.0, 1.0);
+}`;
+
+const FRAG = `#version 300 es
+precision highp float;
+in vec3 v_col; in vec3 v_svr;
+uniform float u_alpha, u_soft, u_tooth;
+out vec4 o;
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+}
+void main(){
+  float alpha = u_alpha * smoothstep(1.0, 1.0 - u_soft, abs(v_svr.y));
+  float bumps = noise(gl_FragCoord.xy*0.42)*0.6 + noise(gl_FragCoord.xy*1.1)*0.4;
+  float streak = noise(vec2(v_svr.y*2.5 + v_svr.z*40.0, v_svr.x*5.0));
+  alpha *= mix(1.0, smoothstep(0.30, 0.58, bumps*0.7 + streak*0.3), u_tooth);
+  o = vec4(v_col, alpha);
+}`;
+
+// A flower: one square, placed at its spot, opening when its time comes and nodding in the gusts.
+const FVERT = `#version 300 es
+precision highp float;
+in vec2 a_q;       // corner of the square, -1..1
+in vec2 a_pos;     // where it grows
+in vec4 a_r;       // four random numbers that make this flower its own
+in vec2 a_bs;      // the moment it opens, and its size
+in vec3 a_tint;    // petal colour
+uniform float margin, clock, u_pass;
+out vec2 v_uv; out vec4 v_r; out vec3 v_tint; out float v_L; out float v_grow;
+${WIND}
+${LIGHT}
+void main(){
+  // opening: nothing, then a quick swell that overshoots a little and settles
+  float g = clamp((clock - a_bs.x)/0.6, 0.0, 1.0), k = g - 1.0;
+  float grow = g <= 0.0 ? 0.0 : 1.0 + 2.6*k*k*k + 1.6*k*k;
+  float size = a_bs.y*(0.78 + 0.44*a_r.x)*grow;
+  // a head on a short stem: it leans downwind in a gust and trembles a little on its own
+  vec2 nod = WDIR*(gust01(a_pos) - 0.25)*0.0045*amp
+           + 0.0012*amp*vec2(sin(t*1.9 + a_r.w*6.283), cos(t*1.4 + a_r.z*6.283));
+  vec2 pos = a_pos + nod;
+  if (u_pass < 0.5) { pos += vec2(0.34, 0.46)*size - nod*0.7; size *= 1.45; }   // its shadow falls down and to the right, and stays on the ground
+  pos += a_q*size;
+  v_uv = a_q; v_r = a_r; v_tint = a_tint; v_grow = grow;
+  v_L = lightAt(a_pos);
+  vec2 c = (pos + margin)/vec2(aspect + 2.0*margin, 1.0 + 2.0*margin);
+  gl_Position = vec4(c.x*2.0 - 1.0, 1.0 - c.y*2.0, 0.0, 1.0);
+}`;
+
+const FFRAG = `#version 300 es
+precision highp float;
+in vec2 v_uv; in vec4 v_r; in vec3 v_tint; in float v_L; in float v_grow;
+uniform float u_pass;
+out vec4 o;
+void main(){
+  float r = length(v_uv);
+  if (u_pass < 0.5) {   // the shadow: a soft dark patch on the grass
+    o = vec4(0.02, 0.09, 0.04, smoothstep(1.0, 0.15, r)*0.46*min(v_grow, 1.0));
+    return;
+  }
+  float aa = fwidth(r)*1.5 + 0.01;
+  float ang = atan(v_uv.y, v_uv.x) + v_r.y*6.2832;
+  // three rings of ruffled petals, each smaller and brighter than the one under it
+  vec3 col = vec3(0.0); float cover = 0.0;
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k);
+    float n = 11.0 - fk*2.0 + floor(v_r.z*3.0);
+    float p = abs(cos((ang + fk*1.9 + v_r.w*3.0)*n*0.5));
+    float edge = (0.96 - 0.27*fk)*(0.70 + 0.30*pow(p, 0.55));
+    float inside = smoothstep(edge, edge - aa, r);
+    // a petal is darker in the folds between it and its neighbours, and at its rim
+    float sh = mix(0.80, 1.0, pow(p, 0.6))*mix(0.87, 1.0, smoothstep(edge, edge*0.45, r))*(0.90 + 0.05*fk);
+    col = mix(col, v_tint*sh, inside);
+    cover = max(cover, inside);
+  }
+  // a small warm heart
+  float heart = smoothstep(0.17, 0.17 - aa, r);
+  col = mix(col, mix(v_tint, vec3(1.0, 0.86, 0.42), 0.75)*0.97, heart);
+  // in the leaf shadow white turns a cool grey green, in the sun it is nearly paper
+  vec3 lit = mix(vec3(0.66, 0.77, 0.76), vec3(1.04, 1.03, 0.98), smoothstep(0.0, 0.9, v_L));
+  o = vec4(col*lit, cover);
+}`;
+
+// A petal: one stroke, the same kind of ribbon a blade of grass is. A flower is PETALS of them
+// growing out of one spot: long ones lying low round the rim first, then shorter ones standing
+// up towards the middle, each laid over the last, so the head builds up the way a real one does.
+const PETALS = 30;
+const PVERT = `#version 300 es
+precision highp float;
+in vec2 a_sv;      // s: 0 where the petal joins the head, 1 at its tip. v: -1 / +1 across it
+in vec2 a_pos; in vec4 a_r; in vec2 a_bs; in vec3 a_tint;   // the flower this petal belongs to
+uniform float margin, clock, px;
+out vec3 v_tint; out vec4 v_sh; out vec2 v_sv;
+${WIND}
+${LIGHT}
+void main(){
+  float fi = float(gl_InstanceID % ${PETALS}), u = fi/float(${PETALS - 1});   // u: 0 for the rim, 1 for the heart
+  float h1 = hash(a_r.xy*91.7 + fi*1.37), h2 = hash(a_r.zw*53.1 + fi*2.11), h3 = hash(a_r.yz*37.3 + fi*0.73);
+
+  float g = clamp((clock - a_bs.x - u*0.25)/0.6, 0.0, 1.0), k = g - 1.0;   // the rim opens first, the heart last
+  float grow = g <= 0.0 ? 0.0 : 1.0 + 2.6*k*k*k + 1.6*k*k;
+  float size = a_bs.y*(0.80 + 0.50*a_r.x)*1.2*grow;
+
+  // petals go round by the golden angle, so no two lie right on top of each other
+  float ang = fi*2.39996 + a_r.y*6.2832 + (h2 - 0.5)*0.6;
+  vec2 dir = vec2(cos(ang), sin(ang)), nrm = vec2(-dir.y, dir.x);
+  float rOut = mix(1.0, 0.26, pow(u, 0.85))*(0.82 + 0.36*h1);
+  float rIn = max(0.0, rOut - mix(0.78, 0.26, u));
+  float s = a_sv.x;
+
+  // the whole head leans downwind in a gust; each petal also flutters on its own, most at the tip
+  vec2 nod = WDIR*(gust01(a_pos) - 0.25)*0.0045*amp
+           + 0.0012*amp*vec2(sin(t*1.9 + a_r.w*6.283), cos(t*1.4 + a_r.z*6.283));
+  vec2 flut = noise2(a_pos*23.0 + fi*3.1 + vec2(t*1.6, -t*1.3))*size*0.16*amp*(0.4 + gust01(a_pos));
+
+  vec2 pos = a_pos + nod + dir*mix(rIn, rOut, s)*size
+           + nrm*(h3 - 0.5)*0.42*size*s*s          // every petal curls a little to one side
+           + flut*s*s;
+  float W = size*mix(0.36, 0.20, u)*(0.75 + 0.5*h1);
+  float w = max(W*(0.28 + 0.72*smoothstep(0.0, 0.5, s))*sqrt(max(0.0, 1.0 - pow(s, 3.5))), 1.2/px*step(s, 0.99));
+  pos += nrm*a_sv.y*w*0.5;
+
+  // the sun is up and to the left: petals on that side of the head catch it, the far side falls away
+  float facing = 0.5 + 0.5*dot(dir, vec2(-0.58, -0.81));
+  float shade = mix(0.58, 1.0, facing)*mix(0.86, 1.08, u)*(0.90 + 0.20*h2);
+  v_sh = vec4(shade, lightAt(a_pos), u, min(grow, 1.0));
+  v_tint = a_tint; v_sv = a_sv;
+  vec2 c = (pos + margin)/vec2(aspect + 2.0*margin, 1.0 + 2.0*margin);
+  gl_Position = vec4(c.x*2.0 - 1.0, 1.0 - c.y*2.0, 0.0, 1.0);
+}`;
+const PFRAG = `#version 300 es
+precision highp float;
+in vec3 v_tint; in vec4 v_sh; in vec2 v_sv;
+out vec4 o;
+void main(){
+  float s = v_sv.x, v = abs(v_sv.y);
+  // a petal is dim where it tucks under its neighbours, bright at the tip, with a faint crease down the middle
+  float sh = v_sh.x*mix(0.55, 1.0, smoothstep(0.0, 0.75, s))*(1.0 - 0.10*smoothstep(0.3, 0.0, v)*(1.0 - s))*mix(1.0, 0.90, smoothstep(0.5, 1.0, v));
+  // shaded white is not grey: it picks up the cool of the sky and the green of the grass under it
+  vec3 col = v_tint*mix(vec3(0.52, 0.64, 0.62), vec3(1.0), clamp(sh, 0.0, 1.0)) + max(sh - 1.0, 0.0)*0.5;
+  col = mix(col, vec3(0.98, 0.86, 0.46)*clamp(sh + 0.1, 0.0, 1.0), smoothstep(0.86, 1.0, v_sh.z)*0.75);   // the heart is warm
+  // and the leaf shadows fall over the flowers the same way they fall over the grass
+  col *= mix(vec3(0.60, 0.72, 0.72), vec3(1.04, 1.03, 0.98), smoothstep(0.0, 0.9, v_sh.y));
+  o = vec4(col, smoothstep(1.0, 0.5, v)*v_sh.w);
+}`;
+
+const q = new URLSearchParams(location.search);
+const framed = window.self !== window.top;   // shown inside the Ranch's page
+document.documentElement.classList.add('embed');
+const frozen = q.has('t') ? parseFloat(q.get('t')) : null;
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+
+function shader(type, text){
+  const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function program(vert, frag, attrs, feedback){
+  const p = gl.createProgram();
+  gl.attachShader(p, shader(gl.VERTEX_SHADER, vert));
+  gl.attachShader(p, shader(gl.FRAGMENT_SHADER, frag));
+  for (const n in attrs) gl.bindAttribLocation(p, attrs[n], n);
+  if (feedback) gl.transformFeedbackVaryings(p, feedback, gl.SEPARATE_ATTRIBS);
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+const ATTR = { a_sv: 0, a_root: 1, a_r: 2, a_state: 3 };
+const FATTR = { a_q: 0, a_pos: 1, a_r: 2, a_bs: 3, a_tint: 4 };
+const PATTR = { a_sv: 0, a_pos: 1, a_r: 2, a_bs: 3, a_tint: 4 };
+const sim = program(SIM, SIM_FRAG, ATTR, ['o_state']);   // moves the blades
+const prog = program(VERT, FRAG, ATTR);                  // draws them
+const gprog = program(GVERT, GFRAG, { a_q: 0 });         // draws the stubble under a cut
+const fprog = program(FVERT, FFRAG, FATTR);              // draws the flowers' shadows
+const pprog = program(PVERT, PFRAG, PATTR);              // draws their petals
+const uni = p => n => gl.getUniformLocation(p, n);
+const U = uni(prog), GU = uni(gprog), FU = uni(fprog), PU = uni(pprog);
+const aspect = ART.w / ART.h;
+
+// ---- the grass ----
+// one blade = a strip of SEGS pieces, reused for every blade (and for every petal)
+const strip = [];
+for (let i = 0; i <= SEGS; i++) strip.push(i / SEGS, -1, i / SEGS, 1);
+const stripBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, stripBuf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(strip), gl.STATIC_DRAW);
+
+let seed = 20261203;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const blades = new Float32Array(BLADES * 6);
+for (let i = 0; i < BLADES; i++) blades.set([rnd() * aspect, rnd(), rnd(), rnd(), rnd(), rnd()], i * 6);
+const bladeBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, bladeBuf);
+gl.bufferData(gl.ARRAY_BUFFER, blades, gl.STATIC_DRAW);
+
+// The physics keeps a lean and a speed for every blade. There are two copies:
+// each step reads one and writes the other, then they swap.
+const stateBuf = [0, 1].map(() => {
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(BLADES * 4), gl.DYNAMIC_COPY);
+  return b;
+});
+function attr(loc, buf, size, stride, off, div){
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off);
+  gl.vertexAttribDivisor(loc, div);
+}
+function vao(state, perBlade){
+  const v = gl.createVertexArray(); gl.bindVertexArray(v);
+  if (perBlade) attr(ATTR.a_sv, stripBuf, 2, 0, 0, 0);
+  attr(ATTR.a_root, bladeBuf, 2, 24, 0, perBlade);
+  attr(ATTR.a_r, bladeBuf, 4, 24, 8, perBlade);
+  attr(ATTR.a_state, state, 4, 0, 0, perBlade);
+  return v;
+}
+const simVao = stateBuf.map(b => vao(b, 0)), drawVao = stateBuf.map(b => vao(b, 1));
+
+// ---- the flowers ----
+const FL = 11;   // numbers per flower: x, y, four randoms, opening time, size, r, g, b
+const quadBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const groundVao = gl.createVertexArray();
+gl.bindVertexArray(groundVao);
+attr(0, quadBuf, 2, 0, 0, 0);
+const flowerBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, flowerBuf);
+gl.bufferData(gl.ARRAY_BUFFER, MAX_FLOWERS * FL * 4, gl.DYNAMIC_DRAW);
+const flowerVao = gl.createVertexArray();
+gl.bindVertexArray(flowerVao);
+attr(FATTR.a_q, quadBuf, 2, 0, 0, 0);
+attr(FATTR.a_pos, flowerBuf, 2, FL * 4, 0, 1);
+attr(FATTR.a_r, flowerBuf, 4, FL * 4, 8, 1);
+attr(FATTR.a_bs, flowerBuf, 2, FL * 4, 24, 1);
+attr(FATTR.a_tint, flowerBuf, 3, FL * 4, 32, 1);
+// the petals read the same list of flowers, one flower for every PETALS strokes
+const petalVao = gl.createVertexArray();
+gl.bindVertexArray(petalVao);
+attr(PATTR.a_sv, stripBuf, 2, 0, 0, 0);
+attr(PATTR.a_pos, flowerBuf, 2, FL * 4, 0, PETALS);
+attr(PATTR.a_r, flowerBuf, 4, FL * 4, 8, PETALS);
+attr(PATTR.a_bs, flowerBuf, 2, FL * 4, 24, PETALS);
+attr(PATTR.a_tint, flowerBuf, 3, FL * 4, 32, PETALS);
+gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+
+// ---- what is written ----
+let text = '', style = 'cut', colour = 0;
+let written = [];        // the flowers that spell the word
+const strokes = [];      // what was done by hand: { k: 'f' flowers or 'c' cut, c: colour, pts: [[x, y]], fl: its flowers }
+let lay = null;          // how the word is set: its lines, the size of the letters, how long it takes to write
+let cutStart = -1e3, cutTook = 0.001, revealEnd = 0;
+let flowerCount = 0, dirty = true, cutDirty = true;
+const clock = () => performance.now() / 1000;
+const HAND = 0.019;      // size of a flower planted by hand
+const SWATHE = 0.050;    // width of a cut made by hand
+
+const tintOf = c => { const list = activeColours(); return list[c].rgb || list[Math.floor(Math.random() * (list.length - 1))].rgb; };
+const flower = (x, y, born, size, c) => { const t = tintOf(c); return [x, y, Math.random(), Math.random(), Math.random(), Math.random(), born, size, t[0], t[1], t[2]]; };
+
+function upload(){
+  // the ones lower on the sheet go down last, so they lie over the ones behind them
+  const all = written.concat(...strokes.map(s => s.fl)).slice(0, MAX_FLOWERS).sort((a, b) => a[1] - b[1]);
+  const data = new Float32Array(all.length * FL);
+  all.forEach((f, i) => data.set(f, i * FL));
+  gl.bindBuffer(gl.ARRAY_BUFFER, flowerBuf);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
+  gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  flowerCount = all.length; dirty = false;
+}
+
+// The word is set on a hidden canvas MW wide. Break it into one, two or three lines, whichever lets the letters be biggest.
+const MW = 1400, MH = Math.round(MW / aspect);
+const mask = document.createElement('canvas'); mask.width = MW; mask.height = MH;
+const mx = mask.getContext('2d', { willReadFrequently: true });
+const font = px => `${px}px ${FONT}`;
+function layout(t){
+  t = t.trim().replace(/\s+/g, ' ');
+  if (!t) return null;
+  const words = t.split(' ');
+  mx.font = font(100); mx.textAlign = 'center';
+  // the ink of a script face reaches past where its letters are counted to end, so measure what is actually drawn
+  const wide = s => { const m = mx.measureText(s); return Math.max(m.width, (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || 0) * 1.04; };
+  let best = null;
+  const tryLines = lines => {
+    const w = Math.max(...lines.map(wide));
+    const px = Math.min(100 * MW * 0.80 / w, MH * 0.84 / (lines.length * 1.5), MH * 0.46);
+    if (!best || px > best.px) best = { lines, px, widths: lines.map(l => wide(l) * px / 100) };
+  };
+  tryLines([t]);
+  for (let i = 1; i < words.length; i++) {
+    tryLines([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+    for (let j = i + 1; j < words.length && words.length <= 10; j++)
+      tryLines([words.slice(0, i).join(' '), words.slice(i, j).join(' '), words.slice(j).join(' ')]);
+  }
+  best.lh = best.px * 1.5;
+  best.top = MH / 2 - (best.lines.length - 1) * best.lh / 2 - best.px * 0.04;
+  best.took = Math.min(2.6, 0.7 + t.length * 0.17);   // seconds to write it out
+  return best;
+}
+
+// Plant flowers inside the strokes of the word.
+function plantWord(start){
+    const { lines, px, lh, top, took } = lay;
+  const rad = Math.min(0.011, Math.max(0.0065, px / MH * 0.026));
+  const gap = rad * MH * 0.95;
+  mx.clearRect(0, 0, MW, MH);
+  mx.font = font(px); mx.textAlign = 'center'; mx.textBaseline = 'middle';
+  mx.fillStyle = '#000';
+  lines.forEach((l, i) => { mx.fillText(l, MW / 2, top + i * lh); });
+  const a = mx.getImageData(0, 0, MW, MH).data;
+  // every spot inside a stroke is a candidate; take them in a random order and keep the ones with room around them
+  const spots = [];
+  for (let y = 0; y < MH; y += 3) for (let x = 0; x < MW; x += 3) if (a[(y * MW + x) * 4 + 3] > 140) spots.push(x, y);
+  const n = spots.length / 2, order = new Uint32Array(n);
+  for (let i = 0; i < n; i++) order[i] = i;
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const s = order[i]; order[i] = order[j]; order[j] = s; }
+  const cols = Math.ceil(MW / gap), grid = new Map();
+  for (let k = 0; k < n && written.length < MAX_FLOWERS - 1000; k++) {
+    const x = spots[order[k] * 2], y = spots[order[k] * 2 + 1], gx = Math.floor(x / gap), gy = Math.floor(y / gap);
+    let free = true;
+    for (let dy = -1; dy <= 1 && free; dy++) for (let dx = -1; dx <= 1 && free; dx++) {
+      const cell = grid.get((gy + dy) * cols + gx + dx);
+      if (cell) for (const p of cell) if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < gap * gap) { free = false; break; }
+    }
+    if (!free) continue;
+    const key = gy * cols + gx; if (!grid.has(key)) grid.set(key, []);
+    grid.get(key).push([x, y]);
+    // they open in the order the word is written: line by line, left to right
+    const line = Math.min(lines.length - 1, Math.max(0, Math.round((y - top) / lh)));
+    const along = (line + (x - (MW - lay.widths[line]) / 2) / lay.widths[line]) / lines.length;
+    written.push(flower(x / MH, y / MH, frozen !== null ? -10 : start + Math.min(1, Math.max(0, along)) * took + Math.random() * 0.12, rad, colour));
+  }
+}
+
+// Paint what is cut: green for how much, red for when (see CUT above).
+const CW = 1024, CH = Math.round(CW / aspect);
+const cutCanvas = document.createElement('canvas'); cutCanvas.width = CW; cutCanvas.height = CH;
+const cx = cutCanvas.getContext('2d');
+const when = ord => `rgb(${Math.round((0.02 + 0.98 * Math.min(1, Math.max(0, ord))) * 255)},255,0)`;
+const NOW = 'rgb(0,255,0)';
+function swathe(a, b, paint){
+  cx.strokeStyle = cx.fillStyle = paint; cx.lineWidth = SWATHE * CH; cx.lineCap = cx.lineJoin = 'round';
+  cx.beginPath(); cx.moveTo(a[0] * CH, a[1] * CH); cx.lineTo(b[0] * CH + 0.01, b[1] * CH); cx.stroke();
+}
+function paintCut(){
+  cx.globalCompositeOperation = 'source-over';
+  cx.fillStyle = '#000'; cx.fillRect(0, 0, CW, CH);
+  cx.globalCompositeOperation = 'lighten';   // where two cuts cross, the spot is cut once, at the earlier turn's green and the later red; close enough
+  if (lay && style === 'cut') {
+    const k = CW / MW, { lines, px, lh, top, took, widths } = lay;
+    cx.font = font(px * k); cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; cx.lineWidth = px * k * 0.018;
+    lines.forEach((l, i) => {
+      const w = widths[i] * k, x0 = CW / 2 - w / 2;
+      const g = cx.createLinearGradient(x0, 0, x0 + w, 0);
+      g.addColorStop(0, when(i / lines.length * took / cutTook)); g.addColorStop(1, when((i + 1) / lines.length * took / cutTook));
+      cx.fillStyle = cx.strokeStyle = g;
+      cx.fillText(l, CW / 2, (top + i * lh) * k); cx.strokeText(l, CW / 2, (top + i * lh) * k);
+    });
+  }
+  for (const s of strokes) if (s.k === 'c')
+    s.pts.forEach((p, i) => swathe(s.pts[Math.max(0, i - 1)], p, s.t0 == null ? NOW : when((s.t0 + s.dur * i / s.pts.length) / cutTook)));
+  cx.globalCompositeOperation = 'source-over';
+  cutDirty = true;
+}
+
+// Set everything out again. In a gift the hand drawing waits its turn after the word; while writing, it is just there.
+function compose({ gift = false, delay = 0 } = {}){
+  const start = clock() + delay;
+  lay = layout(text);
+  written = [];
+  if (lay && style === 'flowers') plantWord(start);
+  let at = lay ? lay.took : 0;
+  for (const s of strokes) {
+    if (gift) {
+      s.dur = Math.min(1.4, 0.2 + s.pts.length * 0.02); s.t0 = at + 0.2; at = s.t0 + s.dur;
+      s.fl.forEach((f, i) => { f[6] = frozen !== null ? -10 : start + s.t0 + s.dur * i / s.fl.length; });
+    } else s.t0 = null;
+  }
+  cutTook = Math.max(at, 0.001); cutStart = frozen !== null ? -1e3 : start;
+  revealEnd = start + at + 1.0;
+  paintCut(); dirty = true;
+}
+
+// ---- the link ----
+// a point is four letters: x and y, each counted in 1296 steps across the sheet and a little past its edges
+const b36 = v => Math.max(0, Math.min(1295, Math.round((v + 0.15) / 1.3 * 1295))).toString(36).padStart(2, '0');
+const un36 = s => parseInt(s, 36) / 1295 * 1.3 - 0.15;
+function pack(){
+  const d = strokes.filter(s => s.pts.length).map(s => [s.k === 'c' ? 1 : 0, s.c, s.pts.map(p => b36(p[0] / aspect) + b36(p[1])).join('')]);
+  const bytes = new TextEncoder().encode(JSON.stringify({ t: text.trim(), s: style === 'cut' ? 1 : 0, c: colour, d }));
+  let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unpack(m){
+  try {
+    const bin = atob(m.replace(/-/g, '+').replace(/_/g, '/'));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+    return { t: String(o.t || '').slice(0, 48), s: o.s ? 'cut' : 'flowers', c: Math.min(COLOURS.length - 1, Math.max(0, o.c | 0)),
+      d: (Array.isArray(o.d) ? o.d : []).slice(0, 80).map(([k, c, str]) => {
+        const pts = [];
+        for (let i = 0; i + 4 <= String(str).length && pts.length < MAX_POINTS; i += 4) pts.push([un36(str.slice(i, i + 2)) * aspect, un36(str.slice(i + 2, i + 4))]);
+        return { k: k ? 'c' : 'f', c: Math.min(COLOURS.length - 1, Math.max(0, c | 0)), pts };
+      }) };
+  } catch { return null; }
+}
+let gift = q.has('m') ? unpack(q.get('m')) : null;
+if (!gift) document.documentElement.classList.remove('gift');
+if (!gift && q.has('say')) gift = { t: q.get('say').slice(0, 48), s: q.get('s') === 'cut' ? 'cut' : 'flowers', c: Math.max(0, COLOURS.findIndex(c => c.name.toLowerCase() === (q.get('c') || '').toLowerCase())), d: [] };
+if (gift) document.documentElement.classList.add('gift');
+
+// ---- the controls ----
+const edit = document.getElementById('edit'), giftBox = document.getElementById('gift');
+const say = document.getElementById('say');
+let typing = 0;
+say.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { text = say.value; compose(); }, 320); });
+say.addEventListener('keydown', e => e.stopPropagation());
+// typing anywhere on the page goes into the word, so nobody has to find the field first
+addEventListener('keydown', e => {
+  if (gift || e.metaKey || e.ctrlKey || e.altKey || (e.key.length !== 1 && e.key !== 'Backspace')) return;
+  if (document.activeElement !== say) say.focus();
+});
+
+const chips = (box, names, get, set) => {
+  const el = document.getElementById(box);
+  const show = () => [...el.children].forEach((b, k) => b.setAttribute('aria-pressed', k === get()));
+  names.forEach((name, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name; b.onclick = () => { set(i); show(); };
+    el.appendChild(b);
+  });
+  show(); return show;
+};
+const STYLE_NAMES = ['Cut grass', 'Flowers'];
+const showColours = () => { document.getElementById('colours').hidden = document.getElementById('bar').hidden = style !== 'flowers'; };
+chips('styles', STYLE_NAMES, () => (style === 'cut' ? 0 : 1), i => { style = i ? 'flowers' : 'cut'; showColours(); compose(); });
+chips('colours', COLOURS.map(c => c.name), () => colour, i => { colour = i; compose(); });
+document.getElementById('zenToggle').onclick = () => {
+  isZen = !isZen;
+  document.documentElement.classList.toggle('zen', isZen);
+  document.getElementById('zenToggle').setAttribute('aria-pressed', isZen);
+  const lawn = isZen ? ZEN_LAWN : LAWN;
+  gl.useProgram(prog);
+  for (const k of ['len', 'wid', 'ang', 'spread', 'curve', 'bend', 'alpha', 'soft', 'tooth']) gl.uniform1f(U('u_' + k), lawn[k]);
+  for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), LAWN[k].map((v, i) => v * timeTint[i]));
+  window.glReady = true;
+  const colBox = document.getElementById('colours');
+  colBox.innerHTML = '';
+  chips('colours', activeColours().map(c => c.name), () => colour, i => { colour = i; compose(); });
+  for (const s of strokes) if (s.k === 'f') s.fl.forEach(f => { const t = tintOf(colour); f[8] = t[0]; f[9] = t[1]; f[10] = t[2]; });
+  compose();
+};
+
+const sndBtn = document.getElementById('soundToggle');
+sndBtn.onclick = () => {
+  const active = SoundFX.toggle();
+  sndBtn.setAttribute('aria-pressed', active);
+  sndBtn.textContent = active ? 'Wind & Chimes: On' : 'Wind & Chimes: Off';
+};
+
+document.getElementById('undo').onclick = () => { strokes.pop(); paintCut(); dirty = true; };
+let wantSave = false;
+document.getElementById('save').onclick = () => { wantSave = true; };
+const linkBtn = document.getElementById('link');
+// A phone hands the letter straight to Messages, Instagram, WhatsApp and the rest through its own share sheet.
+// Where there is no share sheet (most desktop browsers) the link is copied instead.
+const canShare = typeof navigator.share === 'function';
+const LINK_LABEL = canShare ? 'Send to a friend' : 'Copy link for a friend';
+linkBtn.textContent = LINK_LABEL;
+linkBtn.onclick = async () => {
+  const label = t => { linkBtn.textContent = t; setTimeout(() => { linkBtn.textContent = LINK_LABEL; }, 1800); };
+  text = say.value;
+  if (!text.trim() && !strokes.length) return label('Write something first');
+  // on the live site every letter goes out from its own address; anywhere else (a local copy) from wherever this page is
+  const base = /(^|\.)koshish\.dev$/.test(location.hostname) ? 'https://garden.koshish.dev/'
+    : framed && location.pathname.includes('/studies/') ? `${location.origin}/ranch/garden-letters` : location.origin + location.pathname;
+  const url = `${base}?m=${pack()}`;
+  if (canShare) {
+    try { await navigator.share({ title: 'A letter in the grass', url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }   // they closed the sheet; anything else falls through to copying
+  }
+  try { await navigator.clipboard.writeText(url); label('Copied. Send it to them'); }
+  catch { label('Could not copy'); }
+};
+// ---- who else is here ----
+// Every open page says "still here" every 20 seconds; the answer is how many pages said so lately.
+{
+  const hereEl = document.getElementById('here');
+  let me = '';
+  try { me = sessionStorage.getItem('garden-id') || ''; } catch {}
+  if (!/^[a-z0-9]{8,24}$/.test(me)) {
+    me = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('');
+    try { sessionStorage.setItem('garden-id', me); } catch {}
+  }
+  const beat = async () => {
+    if (document.hidden) return;
+    try {
+      const r = await fetch('/.netlify/functions/garden-online', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: me }) });
+      const n = r.ok ? (await r.json()).n : 0;
+      if (n > 0) { hereEl.textContent = n; hereEl.hidden = false; } else hereEl.hidden = true;
+    } catch { hereEl.hidden = true; }
+  };
+  beat(); setInterval(beat, 20000);
+  document.addEventListener('visibilitychange', beat);
+}
+
+document.getElementById('again').onclick = () => { giftBox.classList.remove('done'); compose({ gift: true, delay: 0.5 }); };
+document.getElementById('reply').onclick = () => {
+  // framed by the Ranch, the frame goes back to its own page with its card; alone, this page turns into the writing one
+  if (framed && location.pathname.includes('/studies/')) { try { window.top.location.href = '/ranch/garden-letters'; return; } catch {} }
+  gift = null; text = ''; say.value = ''; strokes.length = 0; style = 'cut'; document.documentElement.classList.remove('gift');
+  giftBox.hidden = true; edit.hidden = false;
+  history.replaceState(null, '', location.pathname);
+  compose(); fit(); say.focus();
+};
+
+// by hand: a flower every so often along the way the pointer goes, or a swathe cut behind it
+let stir = 0, stroke = null, lastSpot = null;
+const spot = e => {
+  const r = canvas.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * (aspect + 2 * MARGIN) - MARGIN, (e.clientY - r.top) / r.height * (1 + 2 * MARGIN) - MARGIN];
+};
+const room = () => strokes.reduce((n, s) => n + s.pts.length, 0) < MAX_POINTS && written.length + strokes.reduce((n, s) => n + s.fl.length, 0) < MAX_FLOWERS;
+// the pen only works on the lawn: off its edge it lifts, and it comes down again as a new stroke
+const onLawn = (p, k) => { const e = k === 'c' ? SWATHE * 0.5 : HAND * 1.3; return p[0] >= e && p[0] <= aspect - e && p[1] >= e && p[1] <= 1 - e; };
+const begin = () => { stroke = { k: style === 'cut' ? 'c' : 'f', c: colour, pts: [], fl: [], t0: null }; strokes.push(stroke); };
+function mark(p){
+  if (!room()) return;
+  if (!onLawn(p, stroke.k)) { stroke.off = true; return; }
+  if (stroke.off) { if (stroke.pts.length) begin(); else stroke.off = false; }
+  const prev = stroke.pts[stroke.pts.length - 1] || p;
+  stroke.pts.push(p);
+  if (stroke.k === 'c') { swathe(prev, p, NOW); cutDirty = true; }
+  else { const j = () => (Math.random() - 0.5) * HAND * 0.5; stroke.fl.push(flower(p[0] + j(), p[1] + j(), clock(), HAND, stroke.c)); dirty = true; }
+}
+canvas.addEventListener('pointerdown', e => {
+  stir = Math.min(stir + 0.15, 1.5);
+SoundFX.gust(stir);
+  if (gift) return;
+  canvas.setPointerCapture(e.pointerId);
+  begin();
+  lastSpot = spot(e); mark(lastSpot);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!stroke) return;
+  stir = Math.min(stir + 0.02, 1.5);
+  SoundFX.gust(stir);
+  const p = spot(e), step = stroke.k === 'c' ? 0.012 : HAND * 0.95;
+  let d = Math.hypot(p[0] - lastSpot[0], p[1] - lastSpot[1]);
+  while (d >= step) {
+    lastSpot = [lastSpot[0] + (p[0] - lastSpot[0]) * step / d, lastSpot[1] + (p[1] - lastSpot[1]) * step / d];
+    mark(lastSpot); d -= step;
+  }
+});
+const lift = () => { stroke = null; SoundFX.calm(); for (let i = strokes.length - 1; i >= 0; i--) if (!strokes[i].pts.length) strokes.splice(i, 1); };
+canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+
+// ---- drawing ----
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+gl.clearColor(1, 1, 1, 1);
+
+function fit(){
+  // the drawing is h tall; the canvas adds MARGIN of paper on every side. The rest of the page gets what it needs.
+  const rest = gift ? 96 : edit.offsetHeight + 92;
+  const maxH = Math.max(220, (innerHeight - rest) / (1 + 2 * MARGIN));
+  const h = Math.min(gift ? 900 : 640, maxH, (innerWidth - 32) / (aspect + 2 * MARGIN));
+  const cw = h * (aspect + 2 * MARGIN), ch = h * (1 + 2 * MARGIN);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(prog); gl.uniform1f(U('px'), h * dpr);   // drawing height in device pixels, so blades never get thinner than a pixel
+  gl.useProgram(pprog); gl.uniform1f(PU('px'), h * dpr);
+}
+
+const DT = 1 / 120;      // the physics moves in steps of this many seconds
+let cur = 0, simT = null;
+const simU = { t: gl.getUniformLocation(sim, 't'), dt: gl.getUniformLocation(sim, 'dt'), amp: gl.getUniformLocation(sim, 'amp') };
+function step(n){
+  gl.useProgram(sim);
+  gl.enable(gl.RASTERIZER_DISCARD);
+  for (let i = 0; i < n; i++) {
+    gl.uniform1f(simU.t, simT);
+    gl.bindVertexArray(simVao[cur]);
+    gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, stateBuf[1 - cur]);
+    gl.beginTransformFeedback(gl.POINTS);
+    gl.drawArrays(gl.POINTS, 0, BLADES);
+    gl.endTransformFeedback();
+    gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null);
+    cur = 1 - cur; simT += DT;
+  }
+  gl.disable(gl.RASTERIZER_DISCARD);
+}
+
+const im = new Image();
+im.onload = async () => {
+  const tex = (unit, source) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  };
+  tex(0, im);          // the leaf shadows
+  tex(1, cutCanvas);   // what is cut; stays the active one, so it can be sent again whenever it changes
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.useProgram(prog);
+  gl.uniform1i(U('low'), 0); gl.uniform1i(U('cutTex'), 1); gl.uniform1f(U('aspect'), aspect); gl.uniform1f(U('margin'), MARGIN);
+  for (const k of ['len', 'wid', 'ang', 'spread', 'curve', 'bend', 'alpha', 'soft', 'tooth']) gl.uniform1f(U('u_' + k), LAWN[k]);
+  for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), LAWN[k].map((v, i) => v * timeTint[i]));
+  gl.useProgram(gprog);
+  gl.uniform1i(GU('low'), 0); gl.uniform1i(GU('cutTex'), 1); gl.uniform1f(GU('aspect'), aspect); gl.uniform1f(GU('g_aspect'), aspect); gl.uniform1f(GU('margin'), MARGIN);
+  for (const [p, u] of [[fprog, FU], [pprog, PU]]) { gl.useProgram(p); gl.uniform1i(u('low'), 0); gl.uniform1f(u('aspect'), aspect); gl.uniform1f(u('margin'), MARGIN); }
+  gl.useProgram(sim); gl.uniform1f(simU.dt, DT);
+
+  if (gift) { edit.hidden = true; giftBox.hidden = false; }
+  fit();   // the lawn takes its place straight away; the font is waited for after
+
+  // the script face has to be in before the word can be set in it, so it is loaded by hand and waited for.
+  // If it never comes, the system's cursive will do, and the word is still measured to fit.
+  try {
+    const faces = [['pacifico-latin.woff2', 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122'],
+                   ['pacifico-latin-ext.woff2', 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0']]
+      .map(([file, range]) => new FontFace('Pacifico', `url(/studies/garden-letters/${file})`, { unicodeRange: range }));
+    faces.forEach(f => document.fonts.add(f));
+    await Promise.race([faces[0].load(), new Promise(r => setTimeout(r, 6000))]);
+  } catch {}
+  if (gift) {
+    text = gift.t; style = gift.s; colour = gift.c;
+    for (const s of gift.d) strokes.push({ ...s, fl: s.k === 'f' ? s.pts.map(p => flower(p[0], p[1], 0, HAND, s.c)) : [], t0: null });
+    edit.hidden = true; giftBox.hidden = false; document.documentElement.classList.add('gift');
+    compose({ gift: true, delay: 1.4 });   // a moment of plain lawn first
+  } else { compose(); if (matchMedia('(hover: hover)').matches) say.focus(); }
+  showColours();
+
+  // The wind is calm on its own. Every touch stirs it up a bit more, then it settles back down.
+  const calm = q.has('still') ? 0 : 1;
+  let amp = calm, last = null;
+  fit(); addEventListener('resize', fit);
+  const set = (u, t, a) => { gl.uniform1f(u('t'), t); gl.uniform1f(u('amp'), a); };
+  const cutTo = u => { gl.uniform1f(u('u_cutT'), clock() - cutStart); gl.uniform1f(u('u_took'), cutTook); };
+  const fClock = FU('clock'), fPass = FU('u_pass'), pClock = PU('clock');
+  (function frame(ms){
+    const now = frozen ?? ms / 1000;
+    const fdt = Math.min(0.1, Math.max(0, now - (last ?? now))); last = now;
+    stir *= Math.exp(-fdt / 6);                                // a stirred-up wind dies down over a few seconds
+    amp += (calm + stir - amp) * (1 - Math.exp(-fdt / 0.5));   // and it rises smoothly, not with a jolt
+    gl.useProgram(sim); gl.uniform1f(simU.amp, amp);
+    if (simT === null) { simT = now - 4; step(Math.round(4 / DT)); }   // let the wind blow for 4 seconds before the first picture
+    else if (now - simT > 0.5) simT = now - DT;                       // the tab was away: carry on from now
+    step(Math.min(8, Math.max(0, Math.floor((now - simT) / DT))));
+
+    if (cutDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cutCanvas); gl.generateMipmap(gl.TEXTURE_2D); cutDirty = false; }
+    if (gift && !giftBox.classList.contains('done') && clock() > revealEnd) giftBox.classList.add('done');
+
+    if (isNight) gl.clearColor(0.071, 0.086, 0.122, 1); else if (isZen) gl.clearColor(0.98, 0.973, 0.953, 1); else gl.clearColor(1, 1, 1, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(gprog); set(GU, simT, amp); cutTo(GU);     // the stubble, where there is a cut
+    gl.bindVertexArray(groundVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.useProgram(prog); set(U, simT, amp); cutTo(U);        // the grass
+    gl.bindVertexArray(drawVao[cur]);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGS + 1) * 2, BLADES);
+
+    if (dirty) upload();
+    if (flowerCount) {
+      gl.useProgram(fprog); set(FU, simT, amp); gl.uniform1f(fClock, clock());
+      gl.bindVertexArray(flowerVao);
+      gl.uniform1f(fPass, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, flowerCount);   // all the shadows first
+      gl.useProgram(pprog); set(PU, simT, amp); gl.uniform1f(pClock, clock());
+      gl.bindVertexArray(petalVao);                                                           // then the flowers over them, petal by petal
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGS + 1) * 2, flowerCount * PETALS);
+      // a lawn is not a table: some of the grass stands in front of the flowers, so draw a few blades again over them
+      gl.useProgram(prog); gl.bindVertexArray(drawVao[cur]);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGS + 1) * 2, Math.round(BLADES * 0.022));
+    }
+    if (wantSave) {   // the picture is only there to be read in the same breath it was drawn
+      wantSave = false;
+      canvas.toBlob(b => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = `${text.trim().replace(/[^\w]+/g, '-').toLowerCase() || 'garden'}.png`;
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    }
+    requestAnimationFrame(frame);
+  })(performance.now());
+};
+im.src = ART.low;
+</script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>
