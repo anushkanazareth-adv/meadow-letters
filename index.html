@@ -3,7 +3,7 @@
 <html lang="en" class="embed"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garden Letters</title>
+<title>Meadow Letters</title>
 <script>/* a letter link shows the lawn alone from the first moment, before anything has loaded */
 if (/[?&](m|say)=/.test(location.search)) document.documentElement.classList.add('gift');</script>
 <meta name="description" content="Someone left you something in the grass.">
@@ -176,16 +176,19 @@ function activeColours() { return isZen ? ZEN_COLOURS : COLOURS; }
 
 let timeTint = new Float32Array([1.0, 1.0, 1.0]), isNight = false;
 function syncLawnLighting() {
-  if (!window.glReady) return;
-  const lawn = isZen ? ZEN_LAWN : LAWN;
-  gl.useProgram(prog);
-  for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), Array.from(lawn[k]).map((v, i) => v * timeTint[i]));
+  try {
+    const lawn = isZen ? ZEN_LAWN : LAWN;
+    gl.useProgram(gprog); gl.uniform1f(GU('u_zen'), isZen ? 1.0 : 0.0);
+    gl.useProgram(prog);
+    gl.uniform1f(U('u_zen'), isZen ? 1.0 : 0.0);
+    for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), Array.from(lawn[k]).map((v, i) => v * timeTint[i]));
+  } catch (e) {}
 }
 function updateISTLighting() {
   const now = new Date();
   const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
   const ist24 = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour12: false, hour: 'numeric', minute: 'numeric' }).split(':');
-  const hr = (parseInt(ist24[0], 10) % 24) + parseInt(ist24[1], 10) / 60;
+  let hr = (parseInt(ist24[0], 10) % 24) + parseInt(ist24[1], 10) / 60;
 
   let label = 'Daylight', tint = [1.00, 1.00, 1.00], night = false;
 let note = 'Sunlit & breezy — write or plant a note while the day is bright.';
@@ -404,6 +407,7 @@ in vec4 a_state;   // from the physics: how far the wind has pushed this blade o
 uniform float margin, px;
 uniform float u_len, u_wid, u_ang, u_spread, u_curve, u_bend;
 uniform vec3 u_d, u_m, u_l;
+uniform float u_zen;
 out vec3 v_col; out vec3 v_svr;
 ${WIND}
 ${LIGHT}
@@ -418,7 +422,8 @@ void main(){
   float L = clamp(lightAt(root) + (a_r.x - 0.5)*0.16 + 0.07*min(length(lean), 1.0), 0.0, 1.0);
   v_col = (L < 0.5 ? mix(u_d, u_m, L*2.0) : mix(u_m, u_l, L*2.0 - 1.0)) * (0.92 + 0.16*a_r.z);
   // a mown blade shows the pale lower part of the plant, and it takes less shadow
-  v_col = mix(v_col, mix(vec3(0.46, 0.62, 0.26), vec3(0.95, 0.97, 0.62), L)*(0.90 + 0.20*a_r.z)*(1.0 - 0.45*rimAt(cuv, cut)), cut*0.95);
+  v_col = mix(v_col, mix(mix(vec3(0.46, 0.62, 0.26), vec3(0.95, 0.97, 0.62), L), mix(vec3(0.76, 0.72, 0.68), vec3(0.99, 0.96, 0.93), L), u_zen)
+*(0.90 + 0.20*a_r.z)*(1.0 - 0.45*rimAt(cuv, cut)), cut*0.95);
 
   // shape: a curved ribbon, pointed at both ends, centred on its root
   float ang = u_ang + (a_r.y - 0.5)*2.0*u_spread + (noise(root*2.3 + 5.0) - 0.5)*0.9;
@@ -441,6 +446,7 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec3 v_col; in vec3 v_svr;
 uniform float u_alpha, u_soft, u_tooth;
+uniform float u_zen;
 out vec4 o;
 float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){
@@ -880,7 +886,7 @@ document.getElementById('zenToggle').onclick = () => {
   const lawn = isZen ? ZEN_LAWN : LAWN;
   gl.useProgram(prog);
   for (const k of ['len', 'wid', 'ang', 'spread', 'curve', 'bend', 'alpha', 'soft', 'tooth']) gl.uniform1f(U('u_' + k), lawn[k]);
-  for (const k of ['d', 'm', 'l']) gl.uniform3fv(U('u_' + k), LAWN[k].map((v, i) => v * timeTint[i]));
+  syncLawnLighting();
   window.glReady = true;
   const colBox = document.getElementById('colours');
   colBox.innerHTML = '';
